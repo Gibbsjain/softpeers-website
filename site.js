@@ -75,6 +75,7 @@ const KB=[
  {k:['hire','developer','dedicated','outsource','resource','team','manpower'],a:"You can hire our in-house developers (React, Flutter, Node.js, PHP, Python) full-time, part-time or hourly. Onboarding takes 3–5 days, with NDA and replacement guarantee.",l:[['Dedicated developers','service-team.html']]},
  {k:['social','instagram','facebook','marketing','ads','reels','posts','smm'],a:"We run social media for brands — daily posters and reels, page management, Meta & Google ads and monthly reports.",l:[['Social media marketing','service-social.html']]},
  {k:['seo','google rank','ranking','analytics','dashboard'],a:"We do technical and on-page SEO, speed fixes, and analytics dashboards built from your live data.",l:[['SEO & analytics','service-seo.html']]},
+ {k:['audit','website check','site check','review my website'],a:"We offer a free website audit: speed, mobile view, Google visibility and enquiry flow. Share your website address and we'll send the main fixes.",l:[['Free website audit','free-website-audit.html']]},
  {k:['algo','trading','crm','broker','crypto','forex','fintech','bank'],a:"We build algo trading CRMs with multi-broker integration, crypto exchanges, signal platforms and digital banking systems.",l:[['Algo trading & CRM','service-algo.html']]},
  {k:['cloud','aws','hosting','server','devops','deploy','maintenance','support'],a:"We handle AWS hosting, CI/CD with zero-downtime releases, monitoring and support plans after launch.",l:[['Cloud & IT','service-cloud.html']]},
  {k:['design','ui','ux','figma','prototype'],a:"Our designers create user flows, wireframes, clickable Figma prototypes and full design systems.",l:[['UI/UX design','service-ui.html']]},
@@ -147,6 +148,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)open(false)});
   document.addEventListener('submit', function(ev){
     var f = ev.target; if (!f.matches || !f.matches('form[data-mail]')) return;
     var sv = f.querySelector('[name=Service]');
-    track('form_submit', {form_name: f.querySelector('[name=Position]') ? 'job_application' : 'enquiry', service: sv ? sv.value : ''});
+    track('form_submit', {form_name: f.querySelector('[name=Position]') ? 'job_application' : f.querySelector('[name=Website]') ? 'website_audit' : 'enquiry', service: sv ? sv.value : ''});
   }, true);
 })();
