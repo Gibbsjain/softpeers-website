@@ -39,11 +39,9 @@ if(pdat){const D=JSON.parse(pdat.textContent),keys=Object.keys(D);
 // careers: Apply buttons pick the role
 $$('[data-job]').forEach(a=>a.addEventListener('click',()=>{const s=$('#ar');if(s)s.value=a.dataset.job}));
 
-// forms: validate, then submit to the company inbox
+// forms: validate, then submit to Netlify Forms (emailed to the company inbox)
 $$('form[data-mail]').forEach(f=>{
   const er=f.querySelector('.err');
-  const next=document.createElement('input');next.type='hidden';next.name='_next';
-  next.value=new URL('thank-you.html',location.href).href;f.appendChild(next);
   f.addEventListener('input',()=>{er.textContent=''});
   f.addEventListener('submit',e=>{
     for(const el of f.querySelectorAll('[required]')){
