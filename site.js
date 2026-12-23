@@ -49,6 +49,12 @@ $$('form[data-mail]').forEach(f=>{
       if(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value)){e.preventDefault();er.textContent='Please enter a valid email address.';el.focus();return}
       if(el.type==='tel'&&el.value.replace(/\D/g,'').length<10){e.preventDefault();er.textContent='Please enter a valid phone number.';el.focus();return}
     }
+    // also send the text fields to our own alert (never the resume file), so a lead is not missed if the form filter holds it
+    try{
+      const d=new URLSearchParams();
+      new FormData(f).forEach((v,k)=>{if(typeof v==='string')d.append(k,v.slice(0,1000))});
+      navigator.sendBeacon('https://tivae.app.n8n.cloud/webhook/softpeers-website-enquiry-7k2m9x',d);
+    }catch(_){}
     const b=f.querySelector('button[type=submit]');b.textContent='Sending…';
   });
 });
