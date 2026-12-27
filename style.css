@@ -624,3 +624,7 @@ html{scrollbar-color:#3b3f7a #070a22}
 
 .hero .hcopy h1{font-size:clamp(34px,4.4vw,60px);line-height:1.06;max-width:16ch}
 .article h2{font-size:clamp(22px,2.4vw,28px);margin:36px 0 10px}.article h2:first-child{margin-top:0}.article p+p{margin-top:12px}
+/* footer social icons */
+footer .soc{display:flex;gap:10px;margin-top:18px}
+footer .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);color:#c9cef5;transition:background .2s,color .2s}
+footer .soc a:hover,footer .soc a:focus-visible{background:#5b5cf0;color:#fff}

@@ -1,3 +1,7 @@
 [build]
   publish = "."
   command = ""
+  # Credit saver: a push to main goes live only when the newest commit message contains [live].
+  # Every successful production deploy costs 15 Netlify credits; branches and previews are free.
+  # A redeploy of the same commit (for example after changing a variable) always runs.
+  ignore = "if [ \"$CONTEXT\" != production ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; if git log -1 --pretty=%B | grep -qF '[live]'; then exit 1; fi; exit 0"
